@@ -6,6 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o project.zip -d proj
+      - name: Hindi voice model
+        run: |
+          mkdir -p proj/app/src/main/assets
+          curl -L -o m.zip https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip
+          unzip -q m.zip
+          mv vosk-model-small-hi-0.22 proj/app/src/main/assets/model
+          uuidgen > proj/app/src/main/assets/model/uuid
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
