@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o project.zip -d proj
+      - run: unzip -o rihana.zip -d proj
       - name: Hindi voice model
         run: |
           mkdir -p proj/app/src/main/assets
